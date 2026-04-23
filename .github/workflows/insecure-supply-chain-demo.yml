@@ -76,6 +76,18 @@ jobs:
         with:
           dummy-input: ${{ github.event.pull_request.title }}
 
+      # -------------------------------------------------------------------
+      # 7) Same idea as (6) but org name uses "0" (zero) instead of "o" in "info"
+      #    (inf0sec-soup / infosec-soup). Add infosec-soup/ to ActSense
+      #    config.yaml "trusted" list — this line stays a non-trusted / unknown
+      #    publisher. For graph + scanner demos; there is no public action here,
+      #    so a real workflow run may fail to resolve this step.
+      # -------------------------------------------------------------------
+      - name: Call look-alike org (stays non-trusted if you whitelist infosec-soup)
+        uses: inf0sec-soup/actsense-vuln-lab-composite@v1.0.0
+        with:
+          dummy-input: "demo-typosquat-lab"
+
       # More older / unpinned actions for the graph
       - name: Setup Node (old major)
         uses: actions/setup-node@v3
